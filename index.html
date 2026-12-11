@@ -92,10 +92,37 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
 footer h4{font-family:Unbounded;font-size:.95rem;margin-bottom:14px}
 footer p,footer a{opacity:.8;font-size:.95rem;text-decoration:none;display:block;margin-bottom:6px}
 footer .legal{border-top:1px solid #2a2a35;margin-top:36px;padding-top:20px;font-size:.85rem;opacity:.6;text-align:center}
+
+/* dropdown */
+.dd{position:relative}
+.dd>a::after{content:" ▾";font-size:.8em}
+.dd .menu{display:none;position:absolute;top:100%;left:-12px;background:#fff;color:var(--ink);border-radius:14px;padding:8px;min-width:240px;box-shadow:0 18px 40px rgba(0,0,0,.15)}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+.dd .menu a{display:block;padding:10px 14px;border-radius:10px}
+.dd .menu a small{display:block;font-weight:400;color:var(--muted)}
+.dd .menu a:hover{background:var(--bg);opacity:1}
+/* logos */
+.marquee{overflow:hidden;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:56px;align-items:center;width:max-content;animation:scroll 40s linear infinite}
+.track img{height:56px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.2s}
+.track img:hover{filter:none;opacity:1}
+.partners-logos .track{animation-duration:50s}
+.partners-logos .track img{height:44px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}}
+/* service photos */
+.svc{padding:0;overflow:hidden}
+.svc .ph{position:relative;height:220px;background-size:cover;background-position:center}
+.svc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,109,69,.35),rgba(229,84,44,.75))}
+.svc .ph h3{position:absolute;left:24px;bottom:16px;z-index:1;color:#fff;margin:0;font-size:1.45rem}
+.svc .body{padding:22px 26px 28px}
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:900px){
+ .dd .menu{display:block;position:static;background:transparent;color:#fff;box-shadow:none;padding:0 0 0 12px}
+ .dd .menu a small{color:#fff;opacity:.8}
+ .dd>a::after{content:""}
  nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--accent);flex-direction:column;padding:20px;gap:16px}
  nav.open{display:flex}
  .burger{display:block}
@@ -116,7 +143,12 @@ footer .legal{border-top:1px solid #2a2a35;margin-top:36px;padding-top:20px;font
   <a href="#" class="logo"><span class="mark">NL</span>Next Level Sourcing</a>
   <button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
   <nav>
-   <a href="#clients">Clients</a>
+   <div class="dd"><a href="#clients">Clients</a>
+    <div class="menu">
+     <a href="#ecommercants">E-commerçants<small>Places de marché et dropshippers</small></a>
+     <a href="#acheteurs">Les acheteurs<small>Distributeurs et détaillants</small></a>
+    </div>
+   </div>
    <a href="#services">Services</a>
    <a href="#avantages">Avantages</a>
    <a href="#contact" class="btn">Obtenez un devis</a>
@@ -170,9 +202,10 @@ footer .legal{border-top:1px solid #2a2a35;margin-top:36px;padding-top:20px;font
   <p class="kicker">Pour qui ?</p>
   <h2 class="title">Nos clients</h2>
   <div class="clients">
-   <div class="client reveal"><div class="ic">🛒</div><div><h3>E-commerçants</h3><p>Places de marché et dropshippers</p></div></div>
-   <div class="client reveal"><div class="ic">🏬</div><div><h3>Les acheteurs</h3><p>Distributeurs et détaillants</p></div></div>
+   <div class="client reveal" id="ecommercants"><div class="ic">🛒</div><div><h3>E-commerçants</h3><p>Places de marché et dropshippers</p></div></div>
+   <div class="client reveal" id="acheteurs"><div class="ic">🏬</div><div><h3>Les acheteurs</h3><p>Distributeurs et détaillants</p></div></div>
   </div>
+  <div class="marquee" aria-label="Logos de nos clients"><div class="track"><img src="img/clients/CW.png" alt="CW" loading="lazy"><img src="img/clients/MonOctopus.png" alt="Mon Octopus" loading="lazy"><img src="img/clients/Envahi.png" alt="Envahi" loading="lazy"><img src="img/clients/JumpX.png" alt="JumpX" loading="lazy"><img src="img/clients/Lavendi.png" alt="Lavendi" loading="lazy"><img src="img/clients/MaisonPaul.png" alt="Maison Paul" loading="lazy"><img src="img/clients/Ubica.png" alt="Ubica" loading="lazy"><img src="img/clients/Yuba.png" alt="Yuba" loading="lazy"><img src="img/clients/Sneak-Freak.png" alt="Sneak Freak" loading="lazy"><img src="img/clients/Safiya.png" alt="Safiya" loading="lazy"><img src="img/clients/CentreAnnour.png" alt="Centre Annour" loading="lazy"><span aria-hidden="true" style="display:contents"><img src="img/clients/CW.png" alt="" data-a="CW" loading="lazy"><img src="img/clients/MonOctopus.png" alt="" data-a="Mon Octopus" loading="lazy"><img src="img/clients/Envahi.png" alt="" data-a="Envahi" loading="lazy"><img src="img/clients/JumpX.png" alt="" data-a="JumpX" loading="lazy"><img src="img/clients/Lavendi.png" alt="" data-a="Lavendi" loading="lazy"><img src="img/clients/MaisonPaul.png" alt="" data-a="Maison Paul" loading="lazy"><img src="img/clients/Ubica.png" alt="" data-a="Ubica" loading="lazy"><img src="img/clients/Yuba.png" alt="" data-a="Yuba" loading="lazy"><img src="img/clients/Sneak-Freak.png" alt="" data-a="Sneak Freak" loading="lazy"><img src="img/clients/Safiya.png" alt="" data-a="Safiya" loading="lazy"><img src="img/clients/CentreAnnour.png" alt="" data-a="Centre Annour" loading="lazy"></span></div></div>
  </div>
 </section>
 
@@ -181,12 +214,12 @@ footer .legal{border-top:1px solid #2a2a35;margin-top:36px;padding-top:20px;font
   <p class="kicker">Ce que nous faisons</p>
   <h2 class="title">Nos services</h2>
   <div class="services">
-   <div class="svc reveal"><div class="num">01</div><h3>Sourcing</h3><p>L’approvisionnement en Chine depuis l’étranger présente de nombreuses difficultés. Comment trouver la bonne usine pour nos besoins, garantir la qualité des produits et acheter au bon prix ? Le fabricant est-il fiable et quels sont les délais de livraison ? En tant qu’experts de l’approvisionnement, nos acheteurs chinois peuvent trouver vos produits au meilleur rapport qualité-prix.</p></div>
-   <div class="svc reveal"><div class="num">02</div><h3>Contrôle qualité</h3><p>Contrôler et inspecter vos produits est vital pour votre entreprise. Ne faites plus d’achats aveugles, le risque de revendre des produits sans contrôle peut affecter votre réputation, entraîner des litiges et fermer votre boutique ! Voulez-vous vérifier la qualité de vos produits avant leur départ de Chine ? Nous vérifions vos produits selon vos critères.</p></div>
-   <div class="svc reveal"><div class="num">03</div><h3>Emballage</h3><p>Vous voulez vous démarquer et offrir une véritable expérience client ? Nous pouvons vous aider à augmenter la valeur perçue de votre produit. Si vous avez une marque, il est nécessaire d’offrir un emballage unique et des documents personnalisés tels que des instructions d’utilisation. Surprenez également vos clients avec un dépliant ou une carte de remerciement.</p></div>
-   <div class="svc reveal"><div class="num">04</div><h3>Stockage</h3><p>Souhaitez-vous optimiser vos coûts ou avoir du stock à l’avance pour accélérer la préparation de vos colis ? Aimeriez-vous constituer un stock d’emballages ou de documents personnalisés pour vos futures commandes ? Nous pouvons stocker vos produits dans notre entrepôt sécurisé. Cela vous offre la flexibilité de gérer efficacement votre inventaire.</p></div>
-   <div class="svc reveal"><div class="num">05</div><h3>Consolidation</h3><p>Vous vendez différents types de produits provenant de différents fournisseurs et souhaitez les regrouper dans un seul emballage ou colis ? C’est possible. Après inspection et conditionnement, nous emballons les articles ensemble pour éviter d’envoyer plusieurs colis, ce qui permet également d’optimiser les coûts de transport.</p></div>
-   <div class="svc reveal"><div class="num">06</div><h3>Logistique</h3><p>Pour satisfaire vos clients, vous devez être en mesure de traiter les commandes quotidiennes le plus rapidement possible, choisir le partenaire de transport et prendre en charge les formalités de transport en Chine. Concentrez-vous sur votre activité et nous nous occupons du reste ! Réactifs et quotidiens, nous préparons et expédions vos colis avec soin.</p></div>
+   <div class="svc reveal"><div class="ph" style="background-image:url(img/services/ser-1.jpg)"><h3>Sourcing</h3></div><div class="body"><p>L’approvisionnement en Chine depuis l’étranger présente de nombreuses difficultés. Comment trouver la bonne usine pour nos besoins, garantir la qualité des produits et acheter au bon prix ? Le fabricant est-il fiable et quels sont les délais de livraison ? En tant qu’experts de l’approvisionnement, nos acheteurs chinois peuvent trouver vos produits au meilleur rapport qualité-prix.</p></div></div>
+   <div class="svc reveal"><div class="ph" style="background-image:url(img/services/ser-2.jpg)"><h3>Contrôle qualité</h3></div><div class="body"><p>Contrôler et inspecter vos produits est vital pour votre entreprise. Ne faites plus d’achats aveugles, le risque de revendre des produits sans contrôle peut affecter votre réputation, entraîner des litiges et fermer votre boutique ! Voulez-vous vérifier la qualité de vos produits avant leur départ de Chine ? Nous vérifions vos produits selon vos critères.</p></div></div>
+   <div class="svc reveal"><div class="ph" style="background-image:url(img/services/ser-3.jpg)"><h3>Emballage</h3></div><div class="body"><p>Vous voulez vous démarquer et offrir une véritable expérience client ? Nous pouvons vous aider à augmenter la valeur perçue de votre produit. Si vous avez une marque, il est nécessaire d’offrir un emballage unique et des documents personnalisés tels que des instructions d’utilisation. Surprenez également vos clients avec un dépliant ou une carte de remerciement.</p></div></div>
+   <div class="svc reveal"><div class="ph" style="background-image:url(img/services/ser-4.jpg)"><h3>Stockage</h3></div><div class="body"><p>Souhaitez-vous optimiser vos coûts ou avoir du stock à l’avance pour accélérer la préparation de vos colis ? Aimeriez-vous constituer un stock d’emballages ou de documents personnalisés pour vos futures commandes ? Nous pouvons stocker vos produits dans notre entrepôt sécurisé. Cela vous offre la flexibilité de gérer efficacement votre inventaire.</p></div></div>
+   <div class="svc reveal"><div class="ph" style="background-image:url(img/services/ser-5.jpg)"><h3>Consolidation</h3></div><div class="body"><p>Vous vendez différents types de produits provenant de différents fournisseurs et souhaitez les regrouper dans un seul emballage ou colis ? C’est possible. Après inspection et conditionnement, nous emballons les articles ensemble pour éviter d’envoyer plusieurs colis, ce qui permet également d’optimiser les coûts de transport.</p></div></div>
+   <div class="svc reveal"><div class="ph" style="background-image:url(img/services/ser-6.jpg)"><h3>Logistique</h3></div><div class="body"><p>Pour satisfaire vos clients, vous devez être en mesure de traiter les commandes quotidiennes le plus rapidement possible, choisir le partenaire de transport et prendre en charge les formalités de transport en Chine. Concentrez-vous sur votre activité et nous nous occupons du reste ! Réactifs et quotidiens, nous préparons et expédions vos colis avec soin.</p></div></div>
   </div>
   <div class="center"><a href="#contact" class="btn">Obtenez un devis</a></div>
  </div>
@@ -222,9 +255,7 @@ footer .legal{border-top:1px solid #2a2a35;margin-top:36px;padding-top:20px;font
  <div class="wrap">
   <p class="kicker" style="text-align:center">Transport</p>
   <h2 class="title" style="text-align:center">Nos partenaires</h2>
-  <div class="partners">
-   <span>DHL</span><span>FedEx</span><span>TNT</span><span>EMS</span><span>Hermes</span><span>Colissimo</span><span>4PX</span><span>Yodel</span><span>CNE Express</span><span>Yun Express</span><span>Yanwen</span><span>Post Service</span>
-  </div>
+  <div class="marquee partners-logos" aria-label="Nos partenaires transport"><div class="track"><img src="img/partners/dhl.png" alt="DHL" loading="lazy"><img src="img/partners/fedex.png" alt="FedEx" loading="lazy"><img src="img/partners/tnt.png" alt="TNT" loading="lazy"><img src="img/partners/ems-logo.png" alt="EMS" loading="lazy"><img src="img/partners/hermes.png" alt="Hermes" loading="lazy"><img src="img/partners/coissimo.png" alt="Colissimo" loading="lazy"><img src="img/partners/4px.png" alt="4PX" loading="lazy"><img src="img/partners/yodel.png" alt="Yodel" loading="lazy"><img src="img/partners/cne-express.png" alt="CNE Express" loading="lazy"><img src="img/partners/yun-express.png" alt="Yun Express" loading="lazy"><img src="img/partners/yan-express.png" alt="Yanwen" loading="lazy"><img src="img/partners/post-service.png" alt="US Postal Service" loading="lazy"><span aria-hidden="true" style="display:contents"><img src="img/partners/dhl.png" alt="" data-a="DHL" loading="lazy"><img src="img/partners/fedex.png" alt="" data-a="FedEx" loading="lazy"><img src="img/partners/tnt.png" alt="" data-a="TNT" loading="lazy"><img src="img/partners/ems-logo.png" alt="" data-a="EMS" loading="lazy"><img src="img/partners/hermes.png" alt="" data-a="Hermes" loading="lazy"><img src="img/partners/coissimo.png" alt="" data-a="Colissimo" loading="lazy"><img src="img/partners/4px.png" alt="" data-a="4PX" loading="lazy"><img src="img/partners/yodel.png" alt="" data-a="Yodel" loading="lazy"><img src="img/partners/cne-express.png" alt="" data-a="CNE Express" loading="lazy"><img src="img/partners/yun-express.png" alt="" data-a="Yun Express" loading="lazy"><img src="img/partners/yan-express.png" alt="" data-a="Yanwen" loading="lazy"><img src="img/partners/post-service.png" alt="" data-a="US Postal Service" loading="lazy"></span></div></div>
  </div>
 </section>
 
